@@ -57,19 +57,25 @@ i don't have account ?
 
 function Login(){
 
+// យក email & password ពី input
 let email = document.getElementById("email").value;
 let password = document.getElementById("password").value;
 
-fetch("auth/login.php",{
+// Send Data to Server
+
+fetch("auth/login.php",{  // ផ្ញើ data ទៅ login.php
 method:"POST",
 headers:{
 "Content-Type":"application/json"
 },
+
+// Send Body :  បំលែង data → JSON
 body:JSON.stringify({
 user_email:email,
 user_password:password
 })
 })
+// ទទួល response ពី server (PHP)
 .then(res=>res.json())
 .then(data=>{
 
@@ -80,6 +86,7 @@ if(data.status === "success"){
 alert(data.message);
 
 window.location="dashboad.php";
+//window.location="dashboard.php";
 
 }else{
 
@@ -88,6 +95,7 @@ alert(data.message);
 }
 
 })
+// បើ server មានបញ្ហា → បង្ហាញ "Server Error"
 .catch(error=>{
 console.log(error);
 alert("Server Error");
@@ -96,5 +104,4 @@ alert("Server Error");
 }
 
 </script>
-
 </html>

@@ -1,4 +1,7 @@
 <?php
+
+// security check មិនឲ្យអ្នកមិនបាន login ចូល page dashboard បាន។
+
 session_start();
 
 if(!isset($_SESSION['user_id'])){
@@ -75,13 +78,16 @@ body{
 <div class="sidebar">
     <h4>☕ Coffe System</h4>
     <a  data-page="pages/home_page.php" class="menu active">Dashboard</a>
-    <a  data-page="pages/add_page.php" class="menu">Add Product</a>
+    <?php if($_SESSION['user_role'] == 'admin'): ?>
+    <a data-page="pages/manage_product.php" class="menu">Manage Product</a>
+    <a data-page="pages/add_page.php" class="menu">Add Product</a>
+    <?php endif; ?>
     <a  data-page="pages/view_product.php" class="menu">View All Product</a>
     <a  data-page="pages/order_page.php" class="menu">Orders</a>
     <a href="logout.php" class="text-danger">Logout</a>
 </div>
 
-<!-- Content -->
+<!-- Content​ Area -->
 <div class="content">
     <div id="content_page_area">
         
@@ -90,11 +96,14 @@ body{
 
 </body>
 </html>
+
+<!-- jQuery Script -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
     $(document).ready(function() {
   
     function loadPage(page) {
+        
         $("#content_page_area").load(page);
     }
 
@@ -114,8 +123,9 @@ body{
         // Get the PHP page to load
         const page = $(this).data("page");
 
-    
         loadPage(page);
     });
+
 });
+
 </script>

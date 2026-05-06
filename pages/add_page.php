@@ -8,8 +8,6 @@
       --shadow:   rgba(60, 20, 0, 0.18);
     }
  
-   
- 
     .form-card {
       background: var(--foam);
       border-radius: 20px;
@@ -209,7 +207,6 @@
  
   <form method="post" id="coffeeForm" novalidate>
  
- 
     <!-- COF_NAME -->
     <div class="mb-3">
       <label class="form-label" for="cof_name">Coffee Name</label>
@@ -290,5 +287,28 @@
             $("#imagePreview").attr("src", readfile.result)
         }
         readfile.readAsDataURL(file)
+    })
+
+    $("#coffeeForm").submit(function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+        $.ajax({
+            url: "products/add.php",
+            method: "POST",
+             data:  formData,
+            contentType: false,
+            processData: false,
+            success: function(res) {
+              if(res == 'success'){
+                alert("Product added successfully!")
+                    $("#coffeeForm")[0].reset();
+                    $("#imagePreview").hide().attr("src", "");
+                  }else{
+                    alert(res)
+                }   
+            }
+            
+        })
+        
     })
 </script>

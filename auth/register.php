@@ -1,3 +1,4 @@
+ 
 <?php
 include '../config/db.php';
 
@@ -25,5 +26,4 @@ if($result){
         "message"=>"Register failed"
     ]);
 }
-
 ?>
